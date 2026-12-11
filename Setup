@@ -41,3 +41,10 @@ python -c "import pytest; print('Pytest OK')"
 python -c "import langgraph; print('LangGraph OK')"
 
 python -c "import respx; print('RESPX OK')"
+
+
+python -m pip install --dry-run -r requirements-integration.txt
+
+python -m pip install -r requirements-integration.txt
+
+python -m pip check
