@@ -48,3 +48,13 @@ python -m pip install --dry-run -r requirements-integration.txt
 python -m pip install -r requirements-integration.txt
 
 python -m pip check
+
+
+$env:PYTHONPATH = "asset-discovery-agent;."
+
+python -m pytest `
+    live_query_tests/test_v31419_governed_learning.py `
+    live_query_tests/test_v31420_intelligence.py `
+    live_query_tests/test_v31421_two_provider.py `
+    -v `
+    --junitxml="$Evidence\intelligence_tests.xml"
