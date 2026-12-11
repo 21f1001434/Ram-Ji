@@ -8,3 +8,10 @@ npm --version
 python -c "import aia_auth; print('Dell AIA SDK import successful')"
 
 python -c "import langchain_openai; print('LangChain import successful')"
+
+New-Item -ItemType Directory -Force .private\reports | Out-Null
+
+python -m pip freeze |
+    Set-Content -Encoding UTF8 .private\reports\environment_before.txt
+
+python -m pip check
