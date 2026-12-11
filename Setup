@@ -15,3 +15,5 @@ python -m pip freeze |
     Set-Content -Encoding UTF8 .private\reports\environment_before.txt
 
 python -m pip check
+
+python verify_release.py
