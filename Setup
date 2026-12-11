@@ -34,3 +34,10 @@ $Evidence = Join-Path `
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 
 Write-Host "Evidence directory: $Evidence"
+
+
+python -c "import pytest; print('Pytest OK')"
+
+python -c "import langgraph; print('LangGraph OK')"
+
+python -c "import respx; print('RESPX OK')"
