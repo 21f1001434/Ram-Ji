@@ -23,3 +23,14 @@ python run_ada.py --init --config .\.env
 python run_ada.py --check
 
 python run_ada.py --check --install
+
+
+$Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+
+$Evidence = Join-Path `
+    (Get-Location).Path `
+    ".private\reports\client-v31421-$Stamp"
+
+New-Item -ItemType Directory -Force $Evidence | Out-Null
+
+Write-Host "Evidence directory: $Evidence"
