@@ -21,3 +21,5 @@ python verify_release.py
 python run_ada.py --init --config .\.env
 
 python run_ada.py --check
+
+python run_ada.py --check --install
