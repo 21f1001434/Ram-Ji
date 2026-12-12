@@ -1,115 +1,11 @@
-python --version
-python -c "import sys; print(sys.executable)"
-python -m pip --version
-node --version
-npm --version
-
-
-python -c "import aia_auth; print('Dell AIA SDK import successful')"
-
-python -c "import langchain_openai; print('LangChain import successful')"
-
-New-Item -ItemType Directory -Force .private\reports | Out-Null
-
-python -m pip freeze |
-    Set-Content -Encoding UTF8 .private\reports\environment_before.txt
-
-python -m pip check
-
-python verify_release.py
-
-python run_ada.py --init --config .\.env
-
-python run_ada.py --check
-
-python run_ada.py --check --install
-
+$env:PYTHONPATH = "asset-discovery-agent;."
 
 $Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 
 $Evidence = Join-Path `
     (Get-Location).Path `
-    ".private\reports\client-v31421-$Stamp"
+    ".private\reports\client-v31421-phase34-hotfix-$Stamp"
 
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 
 Write-Host "Evidence directory: $Evidence"
-
-
-python -c "import pytest; print('Pytest OK')"
-
-python -c "import langgraph; print('LangGraph OK')"
-
-python -c "import respx; print('RESPX OK')"
-
-
-python -m pip install --dry-run -r requirements-integration.txt
-
-python -m pip install -r requirements-integration.txt
-
-python -m pip check
-
-
-$env:PYTHONPATH = "asset-discovery-agent;."
-
-python -m pytest `
-    live_query_tests/test_v31419_governed_learning.py `
-    live_query_tests/test_v31420_intelligence.py `
-    live_query_tests/test_v31421_two_provider.py `
-    -v `
-    --junitxml="$Evidence\intelligence_tests.xml"
-
-
-$env:PYTHONPATH = "asset-discovery-agent;."
-
-python -m pytest `
-    live_query_tests/test_v31421_two_provider.py `
-    -k "duplicate_json_keys or symlink" `
-    -v -rs
-
-
-$env:PYTHONPATH = "asset-discovery-agent;."
-
-python -m pytest `
-    live_query_tests/test_v31419_governed_learning.py `
-    live_query_tests/test_v31420_intelligence.py `
-    live_query_tests/test_v31421_two_provider.py `
-    -v -rs `
-    --junitxml="$Evidence\intelligence_tests.xml"
-
-Write-Host "Exit Code: $LASTEXITCODE"
-
-
-python run_phase1_validation.py `
-    --include-renewal `
-    --include-langgraph `
-    --provider-suite-timeout-seconds 900 `
-    --output "$Evidence\phase1" `
-    2>&1 | Tee-Object -FilePath "$Evidence\phase1_console.log"
-
-$Phase1ExitCode = $LASTEXITCODE
-
-Write-Host "Phase 1 Exit Code: $Phase1ExitCode"
-
-
-$Result = Get-Content `
-    "$Evidence\phase1\PHASE1_VALIDATION.json" `
-    -Raw | ConvertFrom-Json
-
-$Result.status
-
-$Result.failed_steps
-
-$Result.full_renewal_integration
-
-$Result.optional_langgraph
-
-
-
-python verify_release.py
-
-python asset-discovery-agent/tools/verify_manifest.py
-
-$Result.completed_python_tests_in_local_scope
-
-$Result.ada
