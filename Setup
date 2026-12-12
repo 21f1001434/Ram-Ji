@@ -1,11 +1,6 @@
-$env:PYTHONPATH = "asset-discovery-agent;."
-
-$Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-
-$Evidence = Join-Path `
-    (Get-Location).Path `
-    ".private\reports\client-v31421-phase34-hotfix-$Stamp"
-
-New-Item -ItemType Directory -Force $Evidence | Out-Null
-
-Write-Host "Evidence directory: $Evidence"
+python -m pytest `
+    live_query_tests/test_v3147_network_config.py `
+    live_query_tests/test_v3148_validation_driver.py `
+    live_query_tests/test_v3145_validation_coverage.py `
+    -v `
+    --junitxml="$Evidence\driver_config_tests.xml"
