@@ -1,6 +1,1 @@
-python run_governed_demo.py `
-    --two-provider `
-    --multi-workspace `
-    --output "$Evidence\governed_controlled.json"
-
-Write-Host "Exit Code: $LASTEXITCODE"
+python -c "import playwright; print('Playwright OK')"
