@@ -66,3 +66,15 @@ python -m pytest `
     live_query_tests/test_v31421_two_provider.py `
     -k "duplicate_json_keys or symlink" `
     -v -rs
+
+
+$env:PYTHONPATH = "asset-discovery-agent;."
+
+python -m pytest `
+    live_query_tests/test_v31419_governed_learning.py `
+    live_query_tests/test_v31420_intelligence.py `
+    live_query_tests/test_v31421_two_provider.py `
+    -v -rs `
+    --junitxml="$Evidence\intelligence_tests.xml"
+
+Write-Host "Exit Code: $LASTEXITCODE"
