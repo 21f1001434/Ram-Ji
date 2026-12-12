@@ -1,8 +1,4 @@
-python run_governed_demo.py `
-    --two-provider `
+python run_ada.py `
+    --rehearse `
     --multi-workspace `
-    --browser-check `
-    --output "$Evidence\governed_browser.json" `
-    --screenshot "$Evidence\ada_browser.png"
-
-Write-Host "Browser Exit Code: $LASTEXITCODE"
+    --output-dir "$Evidence\controlled_demo"
