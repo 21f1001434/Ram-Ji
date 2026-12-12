@@ -1,6 +1,12 @@
-python run_validation.py `
+python run_phase1_validation.py `
+    --include-renewal `
+    --include-langgraph `
     --ada-suite-timeout-seconds 900 `
-    --output "$Evidence\renewal" `
-    2>&1 | Tee-Object -FilePath "$Evidence\renewal.log"
+    --provider-suite-timeout-seconds 900 `
+    --renewal-suite-timeout-seconds 1800 `
+    --output "$Evidence\phase1" `
+    2>&1 | Tee-Object -FilePath "$Evidence\phase1_console.log"
 
-Write-Host "Renewal Exit Code: $LASTEXITCODE"
+$Phase1ExitCode = $LASTEXITCODE
+
+Write-Host "Phase 1 Exit Code: $Phase1ExitCode"
