@@ -78,3 +78,15 @@ python -m pytest `
     --junitxml="$Evidence\intelligence_tests.xml"
 
 Write-Host "Exit Code: $LASTEXITCODE"
+
+
+python run_phase1_validation.py `
+    --include-renewal `
+    --include-langgraph `
+    --provider-suite-timeout-seconds 900 `
+    --output "$Evidence\phase1" `
+    2>&1 | Tee-Object -FilePath "$Evidence\phase1_console.log"
+
+$Phase1ExitCode = $LASTEXITCODE
+
+Write-Host "Phase 1 Exit Code: $Phase1ExitCode"
