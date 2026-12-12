@@ -1,1 +1,8 @@
-python -m pip install playwright==1.62.0
+python run_governed_demo.py `
+    --two-provider `
+    --multi-workspace `
+    --browser-check `
+    --output "$Evidence\governed_browser.json" `
+    --screenshot "$Evidence\ada_browser.png"
+
+Write-Host "Browser Exit Code: $LASTEXITCODE"
