@@ -1,9 +1,12 @@
-Push-Location .\asset-discovery-agent
+python run_phase1_validation.py `
+    --include-renal `
+    --include-langgraph `
+    --ada-suite-timeout-seconds 900 `
+    --provider-suite-timeout-seconds 900 `
+    --renewal-suite-timeout-seconds 1800 `
+    --output "$Evidence\phase1" `
+    2>&1 | Tee-Object -FilePath "$Evidence\phase1_console.log"
 
-python -m pytest `
-    -c pytest-ada.ini `
-    tests_ada/test_v31417_reference_langchain.py `
-    -v `
-    --junitxml="$Evidence\sdk_tests.xml"
+$Phase1ExitCode = $LASTEXITCODE
 
-Pop-Location
+Write-Host "Phase 1 Exit Code: $Phase1ExitCode"
