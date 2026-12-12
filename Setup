@@ -1,9 +1,5 @@
-$Stamp = Get-Date -Format "MMdd-HHmmss"
+python run_ada.py `
+    --check `
+    --output-dir "$Evidence\check"
 
-$Evidence = Join-Path $env:TEMP "ADA-$Stamp"
-
-New-Item -ItemType Directory -Force $Evidence | Out-Null
-
-$env:PYTHONPATH = "asset-discovery-agent;."
-
-Write-Host "Evidence directory: $Evidence"
+Write-Host "Launcher Exit Code: $LASTEXITCODE"
