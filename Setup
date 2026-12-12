@@ -104,6 +104,12 @@ $Result.full_renewal_integration
 
 $Result.optional_langgraph
 
+
+
+python verify_release.py
+
+python asset-discovery-agent/tools/verify_manifest.py
+
 $Result.completed_python_tests_in_local_scope
 
 $Result.ada
