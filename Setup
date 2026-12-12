@@ -1,5 +1,6 @@
-python run_ada.py `
-    --check `
-    --output-dir "$Evidence\check"
+python run_validation.py `
+    --ada-suite-timeout-seconds 900 `
+    --output "$Evidence\renewal" `
+    2>&1 | Tee-Object -FilePath "$Evidence\renewal.log"
 
-Write-Host "Launcher Exit Code: $LASTEXITCODE"
+Write-Host "Renewal Exit Code: $LASTEXITCODE"
