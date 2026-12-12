@@ -1,10 +1,6 @@
-$Result = Get-Content `
-    "$Evidence\phase1\PHASE1_VALIDATION.json" `
-    -Raw | ConvertFrom-Json
+python run_governed_demo.py `
+    --two-provider `
+    --multi-workspace `
+    --output "$Evidence\governed_controlled.json"
 
-$Result.status
-$Result.failed_steps
-$Result.full_renewal_integration
-$Result.optional_langgraph
-$Result.completed_python_tests_in_local_scope
-$Result.ada
+Write-Host "Exit Code: $LASTEXITCODE"
