@@ -1,12 +1,10 @@
-python run_phase1_validation.py `
-    --include-renal `
-    --include-langgraph `
-    --ada-suite-timeout-seconds 900 `
-    --provider-suite-timeout-seconds 900 `
-    --renewal-suite-timeout-seconds 1800 `
-    --output "$Evidence\phase1" `
-    2>&1 | Tee-Object -FilePath "$Evidence\phase1_console.log"
+$Result = Get-Content `
+    "$Evidence\phase1\PHASE1_VALIDATION.json" `
+    -Raw | ConvertFrom-Json
 
-$Phase1ExitCode = $LASTEXITCODE
-
-Write-Host "Phase 1 Exit Code: $Phase1ExitCode"
+$Result.status
+$Result.failed_steps
+$Result.full_renewal_integration
+$Result.optional_langgraph
+$Result.completed_python_tests_in_local_scope
+$Result.ada
