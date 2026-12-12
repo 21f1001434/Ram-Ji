@@ -1,3 +1,9 @@
-python verify_release.py
+$Stamp = Get-Date -Format "MMdd-HHmmss"
 
-python asset-discovery-agent/tools/verify_manifest.py
+$Evidence = Join-Path $env:TEMP "ADA-$Stamp"
+
+New-Item -ItemType Directory -Force $Evidence | Out-Null
+
+$env:PYTHONPATH = "asset-discovery-agent;."
+
+Write-Host "Evidence directory: $Evidence"
